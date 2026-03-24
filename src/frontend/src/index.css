@@ -1,0 +1,155 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    /* Light mode - extracted from design description */
+    --background: 0.974 0.006 264;
+    --foreground: 0.274 0.025 264;
+    --card: 1 0 0;
+    --card-foreground: 0.274 0.025 264;
+    --popover: 1 0 0;
+    --popover-foreground: 0.274 0.025 264;
+    --primary: 0.512 0.243 264;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.96 0.008 264;
+    --secondary-foreground: 0.274 0.025 264;
+    --muted: 0.96 0.008 264;
+    --muted-foreground: 0.527 0.018 264;
+    --accent: 0.94 0.012 264;
+    --accent-foreground: 0.274 0.025 264;
+    --destructive: 0.627 0.218 27;
+    --destructive-foreground: 1 0 0;
+    --success: 0.72 0.192 142;
+    --success-foreground: 1 0 0;
+    --border: 0.918 0.008 264;
+    --input: 0.918 0.008 264;
+    --ring: 0.512 0.243 264;
+    --chart-1: 0.512 0.243 264;
+    --chart-2: 0.72 0.192 142;
+    --chart-3: 0.627 0.218 27;
+    --chart-4: 0.646 0.222 41;
+    --chart-5: 0.627 0.265 303;
+    --sidebar: 1 0 0;
+    --sidebar-foreground: 0.274 0.025 264;
+    --sidebar-primary: 0.512 0.243 264;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.96 0.008 264;
+    --sidebar-accent-foreground: 0.274 0.025 264;
+    --sidebar-border: 0.918 0.008 264;
+    --sidebar-ring: 0.512 0.243 264;
+  }
+
+  .dark {
+    --background: 0.155 0.015 264;
+    --foreground: 0.952 0.005 264;
+    --card: 0.208 0.015 264;
+    --card-foreground: 0.952 0.005 264;
+    --popover: 0.255 0.015 264;
+    --popover-foreground: 0.952 0.005 264;
+    --primary: 0.62 0.22 264;
+    --primary-foreground: 0.1 0 0;
+    --secondary: 0.28 0.015 264;
+    --secondary-foreground: 0.952 0.005 264;
+    --muted: 0.28 0.015 264;
+    --muted-foreground: 0.65 0.015 264;
+    --accent: 0.32 0.018 264;
+    --accent-foreground: 0.952 0.005 264;
+    --destructive: 0.627 0.218 27;
+    --destructive-foreground: 1 0 0;
+    --success: 0.72 0.192 142;
+    --success-foreground: 1 0 0;
+    --border: 0.32 0.012 264;
+    --input: 0.32 0.012 264;
+    --ring: 0.62 0.22 264;
+    --chart-1: 0.62 0.22 264;
+    --chart-2: 0.72 0.192 142;
+    --chart-3: 0.627 0.218 27;
+    --chart-4: 0.646 0.222 41;
+    --chart-5: 0.627 0.265 303;
+    --sidebar: 0.208 0.015 264;
+    --sidebar-foreground: 0.952 0.005 264;
+    --sidebar-primary: 0.62 0.22 264;
+    --sidebar-primary-foreground: 0.1 0 0;
+    --sidebar-accent: 0.28 0.015 264;
+    --sidebar-accent-foreground: 0.952 0.005 264;
+    --sidebar-border: 0.32 0.012 264;
+    --sidebar-ring: 0.62 0.22 264;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .calc-btn-press {
+    transform: scale(0.94);
+    transition: transform 0.08s ease;
+  }
+
+  .timer-bar {
+    transition: width 1s linear;
+  }
+
+  .answer-correct {
+    animation: bounceCorrect 0.5s ease;
+  }
+
+  .answer-wrong {
+    animation: shakeWrong 0.4s ease;
+  }
+}
+
+@keyframes bounceCorrect {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.08);
+  }
+  70% {
+    transform: scale(0.97);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shakeWrong {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-6px);
+  }
+  40% {
+    transform: translateX(6px);
+  }
+  60% {
+    transform: translateX(-4px);
+  }
+  80% {
+    transform: translateX(4px);
+  }
+}
